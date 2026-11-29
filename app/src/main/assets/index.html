@@ -215,30 +215,41 @@ const pad=n=>String(n).padStart(2,'0'),hm=m=>pad(Math.floor(m/60)%24)+':'+pad(Ma
 const stopv=b=>{if(NAT&&(b.id==='tv'||b.id==='tv2'))natStop();b.querySelectorAll('video').forEach(o=>{o.dataset.x=1;o.pause();o.removeAttribute('src');o.load()});b.innerHTML=''};
 const TOK=/^\d{1,2}:\d{2}$/;
 const asleep=()=>{const k=S.kid;if(!k||!k.on||!TOK.test(k.bed||'')||!TOK.test(k.wake||''))return false;const d=new Date(),n=d.getHours()*60+d.getMinutes(),b=mins(k.bed),w=mins(k.wake);return b>w?(n>=b||n<w):(n>=b&&n<w)};
+const ymd=d=>d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate();
+let DSN_OK=false;
+function dsnReady(){if(DSN_OK)return true;if(!window.ATVF||(S.dsn&&S.dsn.day===ymd(new Date())))DSN_OK=true;return DSN_OK}
+function dsn(){const t=ymd(new Date());if(!S.dsn||S.dsn.day!==t){S.dsn={day:t,d:{}};if(dsnReady()===false&&S.items.every(i=>!i.dq))DSN_OK=true;if(S.dsn&&DSN_OK===false&&window.ATVF&&Date.now()-(dsn.boot||(dsn.boot=Date.now()))>60000)DSN_OK=true}return S.dsn}
+function estDur(it){const k=it.series||'',c=estDur.c||(estDur.c={});if(c[k]&&Date.now()-c[k].t<3000)return c[k].v;
+ const L=S.items.filter(x=>x.series===it.series&&!x.dq&&x.dur>0).map(x=>x.dur).sort((a,b)=>a-b),v=L.length?L[L.length>>1]:(it.dur||22);c[k]={t:Date.now(),v};return v}
+function sdur(it){const m=dsn().d;if(m[it.id]!=null)return m[it.id];const v=it.dq?estDur(it):(it.dur||22);if(dsnReady())m[it.id]=v;return v}
+function itemsOfCh(ch){const o=[];if(ch.loop)o.push(...loopSeq(ch));if(ch.auto)ch.auto.ser.forEach(n=>o.push(...(grp()[n]||[])));(ch.slots||[]).forEach(s=>{const it=item(s.item);if(it)o.push(it)});(ch.rules||[]).forEach(r=>o.push(...(grp()[r.ser]||[])));return o}
+async function ensureDurs(ch,maxMs){if(!window.ATVF)return;const t0=Date.now(),todo=[...new Set(itemsOfCh(ch))].filter(i=>i.dq&&i.local&&i.url);if(!todo.length)return;let k=0,done=0;const cu=$('#cu');
+ const run=async()=>{while(k<todo.length&&Date.now()-t0<maxMs){const i=todo[k++],j=await durInfo(i.local),sc=j.sec||0;if(sc>0)i.dur=Math.max(1,Math.ceil(sc/60));if(j.cues===false)i.ns=1;delete i.dq;done++;if(cu)cu.textContent='⏳ Ετοιμάζεται το πρόγραμμα… ('+done+'/'+todo.length+')'}};
+ await Promise.all([run(),run(),run(),run()]);save()}
 function ruleSlots(ch,date){const out=[];(ch.rules||[]).forEach(r=>{
  const L=grp()[r.ser]||[];if(!L.length)return;const w=date.getDay();if(r.d&&!r.d.includes(w))return;
  const st=new Date(r.from+'T00:00:00'),dd=new Date(date.getFullYear(),date.getMonth(),date.getDate());if(dd<st)return;
  let cnt=0;if(r.mode!=='all'){for(let x=new Date(st),k=0;x<dd&&k<4000;x.setDate(x.getDate()+1),k++)if(!r.d||r.d.includes(x.getDay()))cnt++}
  let m=mins(r.t);const i0=r.mode==='all'?0:cnt*r.n,num=r.mode==='all'?L.length:r.n;
- for(let j=0;j<num;j++){let ix=i0+j;if(ix>=L.length){if(!r.loop)break;ix%=L.length}const it=L[ix];if(m>=1440)break;out.push({t:hm(m),item:it.id});m+=it.dur}});return out}
+ for(let j=0;j<num;j++){let ix=i0+j;if(ix>=L.length){if(!r.loop)break;ix%=L.length}const it=L[ix];if(m>=1440)break;out.push({t:hm(m),item:it.id});m+=sdur(it)}});return out}
 function shfl(a,day){let s=day*7919+1;const r=()=>{s|=0;s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296},b=[...a];for(let i=b.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[b[i],b[j]]=[b[j],b[i]]}return b}
 function loopSeq(ch){const L=ch.loop.ser.map(n=>grp()[n]||[]),seq=[];
  if(L.length>1){const mx=Math.max(0,...L.map(a=>a.length));for(let k=0;k<mx;k++)L.forEach(a=>{if(a[k])seq.push(a[k])})}else if(L[0])seq.push(...L[0]);
  return ch.loop.rand?shfl(seq,7):seq}
-function loopAt(ch,tms){const seq=loopSeq(ch);if(!seq.length)return null;const T=seq.reduce((x,i)=>x+i.dur*60,0);if(T<=0)return null;
- let p=(((tms-ch.loop.a)/1000)%T+T)%T,i=0;for(;i<seq.length;i++){const d=seq[i].dur*60;if(p<d)break;p-=d}
+function loopAt(ch,tms){const seq=loopSeq(ch);if(!seq.length)return null;const T=seq.reduce((x,i)=>x+sdur(i)*60,0);if(T<=0)return null;
+ let p=(((tms-ch.loop.a)/1000)%T+T)%T,i=0;for(;i<seq.length;i++){const d=sdur(seq[i])*60;if(p<d)break;p-=d}
  i=Math.min(i,seq.length-1);return{seq,i,off:p,start:tms-p*1000}}
 function loopNow(ch){const r=loopAt(ch,Date.now());if(!r)return{cur:null,it:null,off:0,ok:false,nxt:null,end:''};
- const it=r.seq[r.i],nx=r.seq[(r.i+1)%r.seq.length],ne=new Date(r.start+it.dur*60000),st=new Date(r.start),nm=x=>hm(x.getHours()*60+x.getMinutes());
+ const it=r.seq[r.i],nx=r.seq[(r.i+1)%r.seq.length],ne=new Date(r.start+sdur(it)*60000),st=new Date(r.start),nm=x=>hm(x.getHours()*60+x.getMinutes());
  return{cur:{t:nm(st),item:it.id},it,off:r.off,ok:true,nxt:{t:nm(ne),item:nx.id},end:nm(ne)}}
 function slotsFor(ch,date){
  if(ch.loop){const out=[],day0=new Date(date.getFullYear(),date.getMonth(),date.getDate()).getTime(),r=loopAt(ch,day0);if(!r)return[];
-  let i=r.i,t=day0-r.off*1000,g=0;while(t<day0+864e5&&g++<600){const it=r.seq[i%r.seq.length],st=new Date(Math.max(t,day0));out.push({t:hm(st.getHours()*60+st.getMinutes()),item:it.id});t+=it.dur*60000;i++}return out}
+  let i=r.i,t=day0-r.off*1000,g=0;while(t<day0+864e5&&g++<600){const it=r.seq[i%r.seq.length],st=new Date(Math.max(t,day0));out.push({t:hm(st.getHours()*60+st.getMinutes()),item:it.id});t+=sdur(it)*60000;i++}return out}
  if(ch.auto){const L=ch.auto.ser.map(n=>grp()[n]||[]),mx=Math.max(0,...L.map(a=>a.length)),seq=[];
   for(let k=0;k<mx;k++)L.forEach(a=>{if(a[k])seq.push(a[k])});
   if(!seq.length)return[];
-  const f=mins(ch.auto.from),t=mins(ch.auto.to),avg=seq.reduce((x,i)=>x+i.dur,0)/seq.length,K=Math.max(1,Math.ceil((t-f)/avg)),day=Math.floor((date.getTime()-date.getTimezoneOffset()*60000)/864e5),out=[];
-  const sq=ch.auto.rand?shfl(seq,day):seq;let m=f,j=0;while(m<t&&j<80){const i=sq[(ch.auto.rand?j:day*K+j)%sq.length];out.push({t:hm(m),item:i.id});m+=i.dur;j++}return out}
+  const f=mins(ch.auto.from),t=mins(ch.auto.to),avg=seq.reduce((x,i)=>x+sdur(i),0)/seq.length,K=Math.max(1,Math.ceil((t-f)/avg)),day=Math.floor((date.getTime()-date.getTimezoneOffset()*60000)/864e5),out=[];
+  const sq=ch.auto.rand?shfl(seq,day):seq;let m=f,j=0;while(m<t&&j<80){const i=sq[(ch.auto.rand?j:day*K+j)%sq.length];out.push({t:hm(m),item:i.id});m+=sdur(i);j++}return out}
  const w=date.getDay();return ch.slots.filter(s=>!s.d||s.d.includes(w)).concat(ruleSlots(ch,date))}
 function nowSlot(ch){
  if(ch.loop)return loopNow(ch);
@@ -247,7 +258,7 @@ function nowSlot(ch){
  for(const s of sl)if(mins(s.t)<=n)cur=s;
  if(cur)off=n-mins(cur.t);else{const ys=by(slotsFor(ch,new Date(+d-864e5)));if(ys.length){cur=ys[ys.length-1];off=n+1440-mins(cur.t)}}
  const it=cur&&item(cur.item),nxt=sl.find(s=>mins(s.t)>n)||by(slotsFor(ch,new Date(+d+864e5)))[0];
- return{cur,it,off:off*60,ok:!!(it&&off<it.dur),nxt,end:cur&&it?hm(mins(cur.t)+it.dur):''}}
+ return{cur,it,off:off*60,ok:!!(it&&off<sdur(it)),nxt,end:cur&&it?hm(mins(cur.t)+sdur(it)):''}}
 function info(ch){const r=nowSlot(ch),nx=r.nxt&&item(r.nxt.item);return r.ok?r.it.title+' · έως '+r.end+' · ξεκίνησε '+r.cur.t+' (+'+Math.floor(r.off/60)+'′'+pad(Math.floor(r.off%60))+'″)'+(nx?'\nΜετά: '+r.nxt.t+' '+nx.title:''):'Κανένα πρόγραμμα αυτή την ώρα'}
 let chId=null,playing='';
 function tune(force){
@@ -256,6 +267,7 @@ function tune(force){
  setBug(ch);
  if(asleep()){if(playing!=='sleep'){playing='sleep';stopv(tv);tv.textContent='🌙 Ώρα για ύπνο — καληνύχτα!'}$('#now').textContent='';$('#next').textContent='';return}
  if(!ch){tv.textContent='Διάλεξε κανάλι';return}
+ if(!dsnReady()){if(!tune.w){tune.w=true;const cu=$('#cu');if(cu){cu.textContent='⏳ Ετοιμάζεται το πρόγραμμα…';cu.classList.remove('hide')}ensureDurs(ch,25000).then(()=>{DSN_OK=true;tune.w=false;const c2=$('#cu');if(c2)c2.classList.add('hide');tune(true)})}return}
  const r=nowSlot(ch);
  if(r.ok){
   const key=ch.id+r.cur.t+r.it.id;
@@ -282,7 +294,7 @@ function osd(t,ms,pct){const o=$('#osd'),L=String(t).split('\n');
   L.slice(2).forEach(x=>o.append(el('div',{class:'ol dim'},x)))}
  else o.textContent=t;
  o.style.display='block';clearTimeout(osd.t);osd.t=setTimeout(()=>o.style.display='none',ms||3000)}
-function go(i){const n=S.channels.length;if(!n)return;i=((i%n)+n)%n;chId=S.channels[i].id;playing='';snow(250);chBtns();tune(true);{const c=S.channels[i],r=nowSlot(c);osd((i+1)+' · '+c.name+'\n'+info(c),5000,r.ok&&r.it.dur?r.off/(r.it.dur*60)*100:null)}}
+function go(i){const n=S.channels.length;if(!n)return;i=((i%n)+n)%n;chId=S.channels[i].id;playing='';snow(250);chBtns();tune(true);{const c=S.channels[i],r=nowSlot(c);osd((i+1)+' · '+c.name+'\n'+info(c),5000,r.ok&&r.it?r.off/(sdur(r.it)*60)*100:null)}}
 function av(){const v=$('#tv video');if(v){v.volume=VOL;v.muted=MUTE}}
 function act(a){
  if(NAT&&(a==='vp'||a==='vm')&&window.AndroidTV&&window.AndroidTV.nextAudio){window.AndroidTV.nextAudio();return}
@@ -521,8 +533,8 @@ async function fromServer(loud){try{const r=await (await fetch('/api/list')).jso
  const KS=new Set(r.files.map(f=>f.path));S.items.forEach(i=>{if(i.local&&i.url&&!KS.has(i.local))i.url=''});
  await importFiles(fs,loud);durQueue();cfList();warmAll()}catch(e){if(loud)say('Δεν μπόρεσα να διαβάσω τον δίσκο.')}}
 window.onFolder=()=>fromServer(true);
-window.onNative=o=>{NS=o;o.t=Date.now();if(o.playing)LASTPLAY=Date.now();else if(NATLIVE&&NAT&&!NATCATCH&&o.state!==4&&!$('#live').classList.contains('hide')&&Date.now()-LASTPLAY>15000&&!asleep()){LASTPLAY=Date.now();retryTune('το βίντεο κόλλησε')}if(curId&&o.dur>0){const it=S.items.find(x=>x.id===curId);if(it&&it.dq){it.dur=Math.max(1,Math.ceil(o.dur/60));delete it.dq;save()}}if(!NATLIVE&&curId&&o.pos>5){const t=Date.now();if(t-(window.onNative.t||0)>10000){window.onNative.t=t;S.pos=S.pos||{};S.pos[curId]=Math.floor(o.pos+(NATSHIFT?NATOFF:0));save()}}};
-window.onNativeEnd=()=>{if(NATEND)NATEND()};
+window.onNative=o=>{NS=o;o.t=Date.now();if(o.playing)LASTPLAY=Date.now();else if(NATLIVE&&NAT&&!NATCATCH&&o.state!==4&&!$('#live').classList.contains('hide')&&Date.now()-LASTPLAY>15000&&!asleep()){LASTPLAY=Date.now();retryTune('το βίντεο κόλλησε')}{const id=NATLIVE?NATID:curId;if(id&&o.dur>0&&!NATSHIFT){const it=S.items.find(x=>x.id===id),m=Math.max(1,Math.ceil(o.dur/60));if(it&&(it.dq||it.durS!==m)){it.dur=m;it.durS=m;delete it.dq;save()}}}if(!NATLIVE&&curId&&o.pos>5){const t=Date.now();if(t-(window.onNative.t||0)>10000){window.onNative.t=t;S.pos=S.pos||{};S.pos[curId]=Math.floor(o.pos+(NATSHIFT?NATOFF:0));save()}}};
+window.onNativeEnd=()=>{if(NATEND)NATEND();else if(NATLIVE){const ch=S.channels.find(c=>c.id===chId),r=ch&&nowSlot(ch);osd('Το επεισόδιο τελείωσε'+(r&&r.nxt?' · επόμενο στις '+r.nxt.t:''),5000)}};
 const healDisk=()=>{ERR('Δεν βρέθηκε αρχείο στο δίσκο — νέα σάρωση');fetch('/api/rescan').then(()=>setTimeout(async()=>{await fromServer(false);if(!$('#live').classList.contains('hide')&&NATLIVE){playing='';tune(true)}},2000)).catch(()=>{})};
 async function diag(){
  const o=[];let inf={};try{inf=JSON.parse((window.AndroidTV&&window.AndroidTV.info)?window.AndroidTV.info():'{}')}catch(e){}
@@ -531,6 +543,7 @@ async function diag(){
  try{const c=await (await fetch('/api/connected')).json();o.push(' φάκελοι: '+((c.roots||[]).join(' , ')||'κανένας'))}catch(e){o.push(' φάκελοι: (δεν διαβάστηκε)')}
  const loc=S.items.filter(i=>i.local),lk=loc.filter(i=>i.url).length;
  o.push(' αρχεία δίσκου: '+loc.length+' (συνδεδεμένα '+lk+', χωρίς σύνδεση '+(loc.length-lk)+') · σύνδεσμοι: '+S.items.filter(i=>i.src).length+' · χωρίς μετάβαση ⚠: '+S.items.filter(i=>i.ns).length+' · περιμένουν διάρκεια: '+S.items.filter(i=>i.dq).length);
+ o.push(' πρόγραμμα ημέρας: '+(S.dsn?S.dsn.day+' · '+Object.keys(S.dsn.d).length+' διάρκειες παγωμένες':'δεν έχει δημιουργηθεί')+' (το πρόγραμμα δεν αλλάζει μέσα στη μέρα)');
  o.push('');o.push('ΤΕΛΕΥΤΑΙΕΣ ΦΟΡΤΩΣΕΙΣ (σε ms)');
  if(!TLOG.length)o.push(' (καμία ακόμα — άνοιξε ένα κανάλι ή επεισόδιο και ξαναδες εδώ)');
  TLOG.slice(-8).reverse().forEach(t=>o.push(' '+String(t.title).slice(0,24).padEnd(24)+' ΣΥΝΟΛΟ '+t.total+' | πριν το player '+t.pre+(t.src?' [έλεγχος αρχείου '+t.srv+'ms, '+t.src+']':'')+' | player έτοιμο '+(t.ready==null?'-':t.ready)+' | 1ο καρέ '+(t.first==null?'-':t.first)));
@@ -690,7 +703,7 @@ document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>show(b.dataset.
 function guide(){const G=$('#gl');delete G.dataset.tt;G.innerHTML='';const d=new Date(),n=d.getHours()*60+d.getMinutes();
  if(!S.channels.length)G.append(el('p',{class:'mu'},'Δεν υπάρχουν κανάλια ακόμα.'));
  S.channels.forEach((c,i)=>{const card=el('div',{class:'card'},el('b',{},(i+1)+' ',logo('ch:'+c.id,'lg'),c.name)),st=el('div',{class:'row'});
-  const sl=[...slotsFor(c,d)].sort((a,b)=>mins(a.t)-mins(b.t)).map(x=>({s:x,it:item(x.item)})).filter(x=>x.it&&mins(x.s.t)+x.it.dur>n).slice(0,6);
+  const sl=[...slotsFor(c,d)].sort((a,b)=>mins(a.t)-mins(b.t)).map(x=>({s:x,it:item(x.item)})).filter(x=>x.it&&mins(x.s.t)+sdur(x.it)>n).slice(0,6);
   sl.forEach(x=>st.append(el('button',{class:'b'+(mins(x.s.t)<=n?' p':''),on:()=>{show('live');go(i)}},x.s.t+' '+x.it.title)));
   if(!sl.length)st.append(el('span',{class:'mu'},'Τίποτα άλλο για σήμερα'));
   card.append(st);G.append(card)})}
