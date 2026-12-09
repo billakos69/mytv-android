@@ -74,6 +74,9 @@ html.atv:root{--bg:#0c0c10;--card:#16161c;--tx:#f4f4f7;--mu:#a4a4b0;--bd:#2c2c35
 .pfill{position:absolute;left:0;top:0;bottom:0;width:0;background:var(--ac);border-radius:.4em}
 .pkn{position:absolute;top:50%;left:0;width:1.35em;height:1.35em;margin:-.675em 0 0 -.675em;border-radius:50%;background:#fff;box-shadow:0 .1em .4em #0008;transform:scale(0);transition:transform .12s}
 .pbar:focus .pkn,.pbar.sc .pkn{transform:scale(1)}
+.sub{position:absolute;left:50%;bottom:7vh;transform:translateX(-50%);max-width:84%;text-align:center;font-size:1.3em;line-height:1.35;font-weight:600;color:#fff;z-index:5;pointer-events:none;text-shadow:0 0 .12em #000,0 0 .3em #000}.sub.up{bottom:38vh}
+.sub span{background:rgba(0,0,0,.5);padding:.03em .4em;border-radius:.3em;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.prow3 .b{font-size:.85em}
 .pc.scr .pti{opacity:0}.ptip{position:absolute;bottom:170%;transform:translateX(-50%);background:#000d;color:#fff;padding:.2em .6em;border-radius:.45em;font-size:.85em;white-space:nowrap;display:none}.pbar.sc .ptip{display:block}
 .prow2{display:flex;gap:.5em;justify-content:center;flex-wrap:nowrap}
 .pic{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font-size:5em;z-index:6;opacity:.9;text-shadow:0 .08em .35em #000;pointer-events:none}
@@ -105,7 +108,7 @@ html.atv:root{--bg:#0c0c10;--card:#16161c;--tx:#f4f4f7;--mu:#a4a4b0;--bd:#2c2c35
  <div id="shelf"></div>
  <div id="ser" class="hide">
   <div class="row"><button class="b" id="bk">← Πίσω</button><b id="st" style="flex:1"></b><span id="sbt"></span><select id="ld" title="Πόσο νωρίς εμφανίζεται η ειδοποίηση για το επόμενο επεισόδιο"><option value="30">Επόμενο: 30″ πριν το τέλος</option><option value="60">1′ πριν</option><option value="120">2′ πριν</option><option value="150">2′30″ πριν</option><option value="180">3′ πριν</option></select><button class="b" id="sf" title="Πλήρης οθόνη">⛶</button><button class="b" id="sd">Διαγραφή σειράς</button></div>
-  <div class="tvw" id="tvw2"><div class="tv" id="tv2">Πάτα ▶ σε κάποιο επεισόδιο</div><div id="nx" class="nx hide"></div><div id="pic" class="pic hide">⏸</div><div id="pc" class="pc hide"><div class="pti"><span id="pt"></span><span id="pst"></span></div><div class="pbw"><span id="ptc">0:00</span><div id="pbar" class="pbar" tabindex="0" role="slider" aria-label="Πρόοδος βίντεο"><div id="pfill" class="pfill"></div><div id="pkn" class="pkn"></div><div id="ptip" class="ptip"></div></div><span id="ptd">0:00</span></div><div class="prow2"><button class="b" id="pv" title="Προηγούμενο επεισόδιο">⏮</button><button class="b" id="pb10" title="10 δευτερόλεπτα πίσω">⏪ 10″</button><button class="b p" id="pp">⏸ Παύση</button><button class="b" id="pf10" title="10 δευτερόλεπτα μπροστά">10″ ⏩</button><button class="b" id="pn" title="Επόμενο επεισόδιο">⏭</button><button class="b" id="pa">🔊 Ήχος</button><button class="b" id="pf">⛶ Έξοδος</button></div></div><button class="b xb" onclick="toggleFS(this.parentNode)">✕ Έξοδος</button></div>
+  <div class="tvw" id="tvw2"><div class="tv" id="tv2">Πάτα ▶ σε κάποιο επεισόδιο</div><div id="nx" class="nx hide"></div><div id="sub" class="sub hide"></div><div id="pic" class="pic hide">⏸</div><div id="pc" class="pc hide"><div class="pti"><span id="pt"></span><span id="pst"></span></div><div class="pbw"><span id="ptc">0:00</span><div id="pbar" class="pbar" tabindex="0" role="slider" aria-label="Πρόοδος βίντεο"><div id="pfill" class="pfill"></div><div id="pkn" class="pkn"></div><div id="ptip" class="ptip"></div></div><span id="ptd">0:00</span></div><div class="prow2"><button class="b" id="pv" title="Προηγούμενο επεισόδιο">⏮</button><button class="b" id="pb10" title="10 δευτερόλεπτα πίσω">⏪ 10″</button><button class="b p" id="pp">⏸ Παύση</button><button class="b" id="pf10" title="10 δευτερόλεπτα μπροστά">10″ ⏩</button><button class="b" id="pn" title="Επόμενο επεισόδιο">⏭</button></div><div class="prow2 prow3"><button class="b" id="pa">🔊 Ήχος</button><button class="b hide" id="psb">💬 Υπότιτλοι</button><button class="b hide" id="psm" title="Οι υπότιτλοι να εμφανίζονται νωρίτερα">⏱ −0.5″</button><button class="b hide" id="psn" title="Οι υπότιτλοι να εμφανίζονται αργότερα">⏱ +0.5″</button><button class="b" id="pf">⛶ Έξοδος</button></div></div><button class="b xb" onclick="toggleFS(this.parentNode)">✕ Έξοδος</button></div>
   <div id="eps" class="card"></div>
  </div>
  <div class="card">
@@ -364,7 +367,7 @@ function playEp(i){cancelNx();curId=i.id;const L=AUTONEXT?(S.lead||150):0;const 
  const pv=$('#tv2 video');if(pv){let lt=0;pv.addEventListener('timeupdate',()=>{const t=Date.now();if(t-lt>10000&&pv.currentTime>5){lt=t;S.pos=S.pos||{};S.pos[i.id]=Math.floor(pv.currentTime);save()}})}
  if(AUTONEXT&&$('#tv2 iframe'))ifT=setTimeout(()=>nextUp(i),Math.max(10,i.dur*60-L)*1000);
  document.querySelectorAll('#eps .li').forEach(x=>x.classList.toggle('on',x.dataset.id===i.id));
- $('#pt').textContent=i.title;$('#pst').textContent=[i.series,i.season].filter(Boolean).join(' · ');SC=null;SEEK=null;if(ATV){$('#tvw2').classList.add('ffs');pshow();$('#pbar').focus()}}
+ $('#pt').textContent=i.title;$('#pst').textContent=[i.series,i.season].filter(Boolean).join(' · ');SC=null;SEEK=null;subSetup(i);if(ATV){$('#tvw2').classList.add('ffs');pshow();$('#pbar').focus()}}
 function nextUp(i){const l=grp()[i.series||'Ταινίες']||[],n=l[l.findIndex(x=>x.id===i.id)+1],b=$('#nx');b.innerHTML='';
  if(!n){b.append(el('div',{},'Τέλος σειράς'));b.classList.remove('hide');nxT=setTimeout(cancelNx,4000);return}
  let c=5;const go=()=>playEp(n),msg=el('div',{}),upd=()=>{msg.textContent='Επόμενο: '+n.title+' — σε '+c+'″'};upd();
@@ -387,7 +390,7 @@ let SC=null,SCT=null,SEEK=null,LASTK=0,STEPN=0;
 const curIt=()=>S.items.find(x=>x.id===curId);
 function flash(t){const e=$('#pt');e.textContent=t;clearTimeout(flash.t);flash.t=setTimeout(()=>{const c=curIt();if(c)e.textContent=c.title},1400)}
 const canSeek=()=>{const it=curIt();return !($('#tv2 iframe')||(NAT&&it&&it.ns))};
-function pst(){if(NAT&&window.AndroidTV){const o=NS;if(!o)return null;const it=curIt();let pos=o.pos||0;if(o.playing&&o.t)pos+=(Date.now()-o.t)/1000;
+function pst(){if(NAT&&window.AndroidTV){const o=NS;if(!o)return null;const it=curIt();let pos=o.ms!=null?o.ms/1000:(o.pos||0);if(o.playing&&o.t)pos+=(Date.now()-o.t)/1000;
   if(SEEK&&Date.now()-SEEK.t<1800)pos=SEEK.pos+(o.playing?(Date.now()-SEEK.t)/1000:0);const dur=o.dur>0?o.dur:(it?it.dur*60:0);return{pos:dur?Math.min(pos,dur):pos,dur,playing:!!o.playing,state:o.state}}
  const v=$('#tv2 video');return v?{pos:v.currentTime,dur:isFinite(v.duration)?v.duration:0,playing:!v.paused,state:3}:null}
 function doSeek(x){const st=pst();if(!st)return;if(!canSeek()){flash('⚠ Δεν υποστηρίζεται μετάβαση σε αυτό το βίντεο');return}
@@ -398,8 +401,9 @@ function scrub(dir){const st=pst();if(!st)return;if(!canSeek()){flash('⚠ Δε�
  SC=Math.max(0,Math.min((SC!=null?SC:st.pos)+dir*step,st.dur?st.dur-2:1e9));clearTimeout(SCT);SCT=setTimeout(()=>{const t=SC;SC=null;doSeek(t)},450);pdraw()}
 function skipBy(sec){const st=pst();if(!st)return;if(!canSeek()){flash('⚠ Δεν υποστηρίζεται μετάβαση σε αυτό το βίντεο');return}SC=null;doSeek(st.pos+sec);flash((sec>0?'⏩ +':'⏪ −')+Math.abs(sec)+'″')}
 function togglePlay(){const st=pst();if(!st)return;if(NAT&&window.AndroidTV){st.playing?window.AndroidTV.pause():window.AndroidTV.resume();if(NS){NS.pos=st.pos;NS.playing=!st.playing;NS.t=Date.now()}}else{const v=$('#tv2 video');if(v)v.paused?v.play():v.pause()}pdraw()}
-function pdraw(){if(NATLIVE||!curId||!$('#tvw2').classList.contains('ffs')){$('#pic').classList.add('hide');return}
- const st=pst();if(!st){$('#pic').classList.add('hide');return}
+function pdraw(){if(NATLIVE||!curId||!$('#tvw2').classList.contains('ffs')){$('#pic').classList.add('hide');$('#sub').classList.add('hide');return}
+ const st=pst();if(!st){$('#pic').classList.add('hide');$('#sub').classList.add('hide');return}
+ subDraw(st);
  $('#pic').classList.toggle('hide',!(!st.playing&&st.state===3&&$('#cu').classList.contains('hide')));
  if($('#pc').classList.contains('hide'))return;
  const pos=SC!=null?SC:st.pos,dur=st.dur||((curIt()||{}).dur||0)*60;
@@ -408,6 +412,7 @@ function pdraw(){if(NATLIVE||!curId||!$('#tvw2').classList.contains('ffs')){$('#
  $('#pbar').classList.toggle('sc',SC!=null);$('#pc').classList.toggle('scr',SC!=null);if(SC!=null){const t=$('#ptip');t.style.left=Math.max(8,Math.min(92,f))+'%';const d=SC-st.pos;t.textContent=fmtT(SC)+'  ('+(d>=0?'+':'−')+fmtT(Math.abs(d))+')'}
  $('#pp').textContent=st.playing?'⏸ Παύση':'▶ Συνέχεια'}
 setInterval(pdraw,250);
+$('#psb').onclick=()=>{subCycle();pshow()};$('#psm').onclick=()=>{subShift(-0.5);pshow()};$('#psn').onclick=()=>{subShift(0.5);pshow()};
 $('#pb10').onclick=()=>{skipBy(-10);pshow()};$('#pf10').onclick=()=>{skipBy(10);pshow()};
 $('#pbar').onclick=ev=>{const r=ev.currentTarget.getBoundingClientRect(),st=pst();if(st&&st.dur&&r.width){SC=null;doSeek((ev.clientX-r.left)/r.width*st.dur)}pshow()};
 document.addEventListener('keydown',e=>{
@@ -415,7 +420,7 @@ document.addEventListener('keydown',e=>{
  const k=e.key,pc=$('#pc'),bar=!pc.classList.contains('hide'),a=document.activeElement,onBtn=!!(a&&a.closest&&a.closest('#pc .prow2,#nx')),eat=()=>{e.preventDefault();e.stopImmediatePropagation()},showBar=()=>{pshow();pc.classList.remove('hide')};
  if(nxN&&(k==='Enter'||k==='OK'))return;
  if(bar&&k==='ArrowDown'&&a&&a.id==='pbar'){eat();showBar();$('#pp').focus();return}
- if(bar&&k==='ArrowUp'&&a&&a.closest&&a.closest('#pc .prow2')){eat();showBar();$('#pbar').focus();return}
+ if(bar&&k==='ArrowUp'&&a&&a.closest&&a.closest('#pc .prow2:not(.prow3)')){eat();showBar();$('#pbar').focus();return}
  if(k==='ArrowLeft'||k==='ArrowRight'){if(!bar||!onBtn){eat();showBar();$('#pbar').focus();scrub(k==='ArrowRight'?1:-1)}return}
  if(k==='MediaFastForward'||k==='l'||k==='L'){eat();showBar();scrub(1);return}
  if(k==='MediaRewind'||k==='j'||k==='J'){eat();showBar();scrub(-1);return}
@@ -458,6 +463,52 @@ const rs0=f=>new Promise(res=>{const r=new FileReader();r.onload=()=>{const im=n
 const dur=u=>new Promise(res=>{const v=document.createElement('video');v.preload='metadata';const t=setTimeout(()=>res(0),6000);v.onloadedmetadata=()=>{clearTimeout(t);res(isFinite(v.duration)?v.duration:0)};v.onerror=()=>{clearTimeout(t);res(0)};v.src=u});
 let IMPBUSY=false;
 async function importFiles(fs,loud,fm){if(IMPBUSY)return;IMPBUSY=true;try{return await importFiles0(fs,loud,fm)}finally{IMPBUSY=false}}
+const SUBRE=/\.(srt|vtt|ass|ssa)(\.txt)?$/i,GEN=/^(episodes?|eps?|επεισ[οό]δια|videos?|links?|streams?|m3u8?|βίντεο|βιντεο)$/i;
+const SUBF={};let SUBXC=null;
+const SUBLN={el:'Ελληνικά',en:'English'};
+function subInfo(p){const parts=p.replace(/\\/g,'/').split('/'),file=parts[parts.length-1].replace(/\.txt$/i,'').replace(/\.(srt|vtt|ass|ssa)$/i,'');let season=null,ep=null,m;
+ if(m=file.match(/s(\d{1,2})\s*[ ._-]?\s*e(\d{1,3})/i)){season=+m[1];ep=+m[2]}
+ else if(m=file.match(/(?<!\d)(\d{1,2})x(\d{2,3})(?!\d)/i)){season=+m[1];ep=+m[2]}
+ else if(m=file.match(/(?:episode|ep|e|επεισ[οό]διο|επ)[ ._-]*(\d{1,3})(?!\d)/i)){ep=+m[1]}
+ else{const n=[...file.matchAll(/(?<!\d)(\d{1,3})(?!\d)/g)].map(x=>+x[1]).filter(x=>![264,265,480,720,1080].includes(x));if(n.length)ep=n[n.length-1]}
+ if(season==null)for(let i=parts.length-2;i>=0&&season==null;i--){const mm=parts[i].match(/(?:season|σεζ[οό]ν|κύκλος|book|s)\s*[ ._-]?(\d{1,2})(?!\d)/i)||parts[i].match(/^(\d{1,2})$/);if(mm)season=+mm[1]}
+ const low=parts.join('/').toLowerCase();let lang='?';
+ if(/(^|[^a-zα-ω0-9])(el|ell|gr|gre|greek|ελλην[α-ωά-ώ]*)($|[^a-zα-ω0-9])/.test(low))lang='el';else if(/(^|[^a-zα-ω0-9])(en|eng|english|αγγλ[α-ωά-ώ]*)($|[^a-zα-ω0-9])/.test(low))lang='en';
+ return{path:p,file,season,ep,lang,dir:parts.slice(0,-1).join('/')}}
+function SUBX(){if(!SUBXC)SUBXC=(S.subfiles||[]).map(subInfo);return SUBXC}
+function itemRoot(it){const base=it.sdir||(it.local?it.local.split('/').slice(0,-1).join('/'):'');if(!base)return '';const p=base.split('/'),lf=p[p.length-1];return(p.length>=2&&(SEAS.test(lf)||GEN.test(lf)))?p.slice(0,-1).join('/'):base}
+function itemEp(it){const t=it.title||'';let m;if(m=t.match(/s\d{1,2}\s*[ ._-]?\s*e(\d{1,3})/i))return+m[1];if(m=t.match(/(?:episode|ep|e|επεισ[οό]διο|επ)[ ._-]*(\d{1,3})(?!\d)/i))return+m[1];if(m=t.match(/(\d{1,3})(?!\d)\D*$/))return+m[1];return it.sidx!=null?it.sidx+1:null}
+function itemSeason(it){let m=String(it.season||'').match(/\d{1,2}/);if(m)return+m[0];const p=(it.sdir||(it.local?it.local.split('/').slice(0,-1).join('/'):'')).split('/').pop()||'';m=p.match(/\d{1,2}/);return m?+m[0]:null}
+function subsFor(it){const root=itemRoot(it);if(!root||!(S.subfiles||[]).length)return[];const pre=root.toLowerCase()+'/';
+ const C=SUBX().filter(x=>x.path.toLowerCase().startsWith(pre));if(!C.length)return[];
+ if(it.sub){const q=it.sub.toLowerCase().replace(/\.(srt|vtt|ass|ssa)$/,''),e=C.filter(x=>x.file.toLowerCase()===q||x.file.toLowerCase().includes(q)||x.path.toLowerCase().endsWith('/'+q));if(e.length)return e}
+ const ep=itemEp(it),se=itemSeason(it);let m=C.filter(x=>x.ep!=null&&x.ep===ep&&(x.season==null||se==null||x.season===se));
+ if(se!=null&&m.some(x=>x.season===se))m=m.filter(x=>x.season===se);
+ if(!m.length&&it.sidx!=null){const sib=S.items.filter(i=>i.sdir===it.sdir&&i.series===it.series).length,G={};C.filter(x=>se==null||x.season==null||x.season===se).forEach(x=>{(G[x.dir+'|'+x.lang]=G[x.dir+'|'+x.lang]||[]).push(x)});
+  for(const k in G){const L=G[k].sort((a,b)=>a.path.localeCompare(b.path,undefined,{numeric:true}));if(L.length===sib&&L[it.sidx])m.push(L[it.sidx])}}
+ return m}
+const tsec=(h,m,s,ms)=>(+h||0)*3600+(+m)*60+(+s)+(+(ms||0)/Math.pow(10,String(ms||'0').length||1));
+function parseSub(text){text=text.replace(/^\uFEFF/,'').replace(/\r/g,'');const cues=[];const clean=t=>t.replace(/<[^>]+>/g,'').replace(/\{[^}]*\}/g,'').replace(/\\[Nn]/g,'\n').trim();
+ if(/^\[Script Info\]/im.test(text)||/^Dialogue:/m.test(text)){for(const l of text.split('\n')){const m=l.match(/^Dialogue:\s*([^,]*,){1}(\d+):(\d\d):(\d\d)[.,](\d+),(\d+):(\d\d):(\d\d)[.,](\d+),((?:[^,]*,){5})(.*)$/);if(m){const t=clean(m[11]);if(t)cues.push({s:tsec(m[2],m[3],m[4],m[5]),e:tsec(m[6],m[7],m[8],m[9]),t})}}}
+ else{for(const b of text.split(/\n\s*\n/)){const L=b.split('\n'),i=L.findIndex(x=>x.includes('-->'));if(i<0)continue;const m=L[i].match(/(?:(\d+):)?(\d{1,2}):(\d\d)[.,](\d{1,3})\s*-->\s*(?:(\d+):)?(\d{1,2}):(\d\d)[.,](\d{1,3})/);if(!m)continue;const t=clean(L.slice(i+1).join('\n'));if(t)cues.push({s:tsec(m[1],m[2],m[3],m[4]),e:tsec(m[5],m[6],m[7],m[8]),t})}}
+ cues.sort((a,b)=>a.s-b.s);cues.forEach((c,i)=>c.i=i);return cues}
+const SUBC={};
+async function subLoad(path){if(SUBC[path])return SUBC[path];let buf;try{buf=SUBF[path]?await SUBF[path].arrayBuffer():await (await fetch('/f/'+path.split('/').map(encodeURIComponent).join('/'))).arrayBuffer()}catch(e){ERR('υπότιτλοι: '+e);return[]}return SUBC[path]=parseSub(decodeTxt(buf))}
+function cueAt(c,t){let lo=0,hi=c.length-1,r=-1;while(lo<=hi){const m=(lo+hi)>>1;if(c[m].s<=t){r=m;lo=m+1}else hi=m-1}for(let k=r;k>=0&&k>r-4;k--)if(t<c[k].e)return c[k];return null}
+let SUB={tracks:[],idx:-1,cues:null};
+const trLabel=(t,L)=>(SUBLN[t.lang]||'Υπότιτλοι')+(L.filter(x=>x.lang===t.lang).length>1?' '+(L.filter(x=>x.lang===t.lang).indexOf(t)+1):'');
+function subButtons(){const has=SUB.tracks.length>0,on=SUB.idx>=0;const b=$('#psb');b.classList.toggle('hide',!has);$('#psm').classList.toggle('hide',!(has&&on));$('#psn').classList.toggle('hide',!(has&&on));
+ if(has){b.textContent='💬 '+(on?trLabel(SUB.tracks[SUB.idx],SUB.tracks):'Υπότιτλοι: ΟΧΙ')}}
+async function subPick(i){SUB.idx=i;SUB.cues=null;subButtons();$('#sub').classList.add('hide');if(i>=0){const t=SUB.tracks[i],id=curId,c=await subLoad(t.path);if(curId===id&&SUB.idx===i){SUB.cues=c;if(!c.length)flash('⚠ Άδειο αρχείο υποτίτλων')}}}
+function subSetup(it){SUB={tracks:[],idx:-1,cues:null};let tr=[];try{tr=subsFor(it)}catch(e){ERR('υπότιτλοι: '+e)}
+ tr.sort((a,b)=>(a.lang==='el'?0:a.lang==='en'?1:2)-(b.lang==='el'?0:b.lang==='en'?1:2)||a.path.localeCompare(b.path));SUB.tracks=tr;subButtons();
+ if(tr.length&&S.subOn!==false){const pref=S.subLang||'el',k=tr.findIndex(x=>x.lang===pref);subPick(k>=0?k:0)}}
+function subCycle(){const n=SUB.tracks.length;if(!n)return;const i=SUB.idx+1>=n?-1:SUB.idx+1;if(i<0)S.subOn=false;else{S.subOn=true;S.subLang=SUB.tracks[i].lang}save();subPick(i)}
+function subShift(d){const id=curId;if(!id)return;S.subOff=S.subOff||{};S.subOff[id]=Math.round(((S.subOff[id]||0)+d)*10)/10;save();flash('Υπότιτλοι: '+(S.subOff[id]>0?'+':'')+S.subOff[id].toFixed(1)+'″ '+(S.subOff[id]>0?'(αργότερα)':S.subOff[id]<0?'(νωρίτερα)':''))}
+function subDraw(st){const e=$('#sub');if(NATLIVE||!curId||SUB.idx<0||!SUB.cues||!st){e.classList.add('hide');return}
+ const c=cueAt(SUB.cues,st.pos-((S.subOff||{})[curId]||0));if(!c){e.classList.add('hide');return}
+ if(e.dataset.k!==String(c.i)){e.dataset.k=c.i;e.innerHTML='';c.t.split('\n').forEach(l=>e.append(el('div',{},el('span',{},l))))}
+ e.classList.remove('hide');e.classList.toggle('up',!$('#pc').classList.contains('hide'))}
 const SEAS=/season|σεζ|κύκλ|κυκλ|^s\s*\d+\b|^σ\s*\d+\b|^book|βιβλ|^part|μέρος|^vol|^disc|^cd\s*\d|special|extra|^ova|^\d{1,2}$/i;
 const decodeTxt=buf=>{const u=new Uint8Array(buf);
  if(u[0]===0xFF&&u[1]===0xFE)return new TextDecoder('utf-16le').decode(u.subarray(2));
@@ -469,8 +520,8 @@ async function importTxt(txts,loud){
  for(const f of txts){
   let txt='';try{txt=decodeTxt(f._url?await (await fetch(f._url)).arrayBuffer():await f.arrayBuffer())}catch(e){continue}
   const parts=f.webkitRelativePath.split('/'),fname=parts[parts.length-1].replace(/\.(txt|m3u)$/i,'');
-  const dirs=parts.slice(0,-1),leaf=dirs[dirs.length-1]||fname,b=(dirs.length>=2&&SEAS.test(leaf))?{ser:dirs[dirs.length-2],sea:leaf}:{ser:leaf,sea:''};
-  const pl=(per[dirs.join('/')]>1&&!b.sea)?(SEAS.test(fname)?{ser:b.ser,sea:fname}:{ser:fname,sea:''}):b;let prev='';nf++;
+  const dirs=parts.slice(0,-1),leaf=dirs[dirs.length-1]||fname,b=(dirs.length>=2&&SEAS.test(leaf))?{ser:dirs[dirs.length-2],sea:leaf}:(dirs.length>=2&&GEN.test(leaf))?{ser:dirs[dirs.length-2],sea:''}:{ser:leaf,sea:''};
+  const pl=(per[dirs.join('/')]>1&&!b.sea)?(SEAS.test(fname)?{ser:b.ser,sea:fname}:{ser:fname,sea:''}):b;let prev='',ni=0;nf++;
   txt.split(/\r?\n/).forEach(line=>{line=line.trim();if(!line)return;
    if(/^#EXTINF/i.test(line)){prev=line.replace(/^#EXTINF:[^,]*,/i,'').trim();return}
    if(line[0]==='#')return;
@@ -478,23 +529,24 @@ async function importTxt(txts,loud){
    if(!m){prev=line;return}
    const url=m[0].replace(/^https?/i,x=>x.toLowerCase()).replace(/[)\]>,;]+$/,'');
    const title=line.slice(0,m.index).replace(/[\s:\-–—|=]+$/,'').replace(/^[\s\d]+[.)]\s+/,'').trim()||prev.replace(/[\s:\-–—|=]+$/,'')||'Χωρίς τίτλο';
-   const dm=line.slice(m.index+m[0].length).match(/^\s*[|;,]?\s*(\d{1,3})\s*(?:min|λ|')?\s*$/i),dur=dm?+dm[1]:90;prev='';
+   const rest=line.slice(m.index+m[0].length),tg=rest.match(/\[sub:([^\]]+)\]/i),dm=rest.replace(/\[sub:[^\]]+\]/i,'').match(/^\s*[|;,]?\s*(\d{1,3})\s*(?:min|λ|')?\s*$/i),dur=dm?+dm[1]:90,sidx=ni++;prev='';
    if(RS.has('u:'+url))return;
    const ex=S.items.find(x=>x.url===url);
-   if(ex){if(ex.src&&(ex.title!==title||ex.series!==pl.ser||(ex.season||'')!==pl.sea)){ex.title=title;ex.series=pl.ser;ex.season=pl.sea;updated++}return}
-   S.items.push({id:uid(),title,url,kind:'series',series:pl.ser,season:pl.sea,dur,src:1});added++})}
+   if(ex){ex.sdir=dirs.join('/');ex.sidx=sidx;if(tg)ex.sub=tg[1].trim();if(ex.src&&(ex.title!==title||ex.series!==pl.ser||(ex.season||'')!==pl.sea)){ex.title=title;ex.series=pl.ser;ex.season=pl.sea;updated++}return}
+   S.items.push({id:uid(),title,url,kind:'series',series:pl.ser,season:pl.sea,dur,src:1,sdir:dirs.join('/'),sidx,sub:tg?tg[1].trim():undefined});added++})}
  if(added||updated){save();lib();prog()}
  if(loud)say('✓ Λίστες συνδέσμων: '+nf+' αρχεία txt · '+added+' νέοι σύνδεσμοι'+(updated?' · '+updated+' ενημερώθηκαν (τίτλος/σεζόν)':''));
  return added}
 async function importFiles0(fs,loud,forceMode){const st=$('#fs');S.covers=S.covers||{};
- const txts=fs.filter(f=>/\.(txt|m3u)$/i.test(f.name));
+ {const sp=fs.filter(f=>SUBRE.test(f.name)).map(f=>{const p=f.webkitRelativePath||f.name;if(!f._url)SUBF[p]=f;return p});if(sp.length){S.subfiles=[...new Set([...(S.subfiles||[]),...sp])];SUBXC=null}}
+ const txts=fs.filter(f=>/\.(txt|m3u)$/i.test(f.name)&&!SUBRE.test(f.name));
  const vids=fs.filter(f=>VID.test(f.name)).sort((a,b)=>a.webkitRelativePath.localeCompare(b.webkitRelativePath,undefined,{numeric:true}));
  if(txts.length){await importTxt(txts,loud&&!vids.length);if(!vids.length){lib();return}}
  if(!vids.length){st.textContent='Δεν βρέθηκαν βίντεο';if(loud)say('Δεν βρέθηκαν βίντεο στον φάκελο που διάλεξες. Διάλεξε τον κεντρικό φάκελο που τα περιέχει.');return}
  let mode=forceMode||$('#fm').value;
  if(mode==='auto')mode='disk';
  const SE=SEAS;
- const serDir=dirs=>{const L=dirs.length,lf=dirs[L-1];return (L>=2&&SE.test(lf))?{ser:dirs[L-2],sea:lf}:{ser:lf,sea:''}};
+ const serDir=dirs=>{const L=dirs.length,lf=dirs[L-1];return (L>=2&&SE.test(lf))?{ser:dirs[L-2],sea:lf}:(L>=2&&GEN.test(lf))?{ser:dirs[L-2],sea:''}:{ser:lf,sea:''}};
  const info=f=>{const p=f.webkitRelativePath.split('/'),n=p.length;
   if(mode==='disk')return{...serDir(p.slice(0,n-1)),t:clean(p[n-1])};
   if(mode==='one')return{ser:p[0],sea:n>=3?p[1]:'',t:clean(p[n-1])};
@@ -524,11 +576,11 @@ function bkList(){const L=$('#bkl');if(!L)return;L.innerHTML='';if(!ATV)return;
  L.append(el('div',{class:'mu'},JSONF.length?'Αρχεία backup στον δίσκο — διάλεξε για εισαγωγή:':'Δεν βρέθηκε αρχείο backup (.json) στον δίσκο. Βάλε το tv-backup.json μέσα στο φάκελο του δίσκου και πάτα «Σύνδεση δίσκου».'));
  JSONF.slice(0,10).forEach(p=>{const u='/f/'+p.split('/').map(encodeURIComponent).join('/'),go=async rep=>{try{$('#io').value=await (await fetch(u)).text();imp(rep)}catch(e){say('Δεν διαβάστηκε το αρχείο.')}};
   L.append(el('div',{class:'row'},el('span',{style:'flex:1'},'📄 '+p),el('button',{class:'b p',on:()=>go(false)},'Προσθήκη'),el('button',{class:'b',on:()=>go(true)},'Αντικατάσταση όλων')))})}
-async function fromServer(loud){try{const r=await (await fetch('/api/list')).json();JSONF=r.files.map(f=>f.path).filter(x=>/\.json$/i.test(x));bkList();
+async function fromServer(loud){try{const r=await (await fetch('/api/list')).json();JSONF=r.files.map(f=>f.path).filter(x=>/\.json$/i.test(x));bkList();S.subfiles=r.files.map(f=>f.path).filter(x=>SUBRE.test(x));SUBXC=null;
  if(!S.channels.length&&!S.items.length&&!RESTORED){const bp=JSONF.find(p=>/(^|\/)mytv-backup\.json$/i.test(p));
   if(bp){RESTORED=true;if(await dlg('Βρέθηκε αντίγραφο ασφαλείας στο δίσκο ('+bp+'). Να γίνει επαναφορά των καναλιών, των προγραμμάτων και των σειρών;',{yes:'Επαναφορά',no:'Όχι'})){try{$('#io').value=await (await fetch('/f/'+bp.split('/').map(encodeURIComponent).join('/'))).text();await imp(false)}catch(e){ERR('Επαναφορά: '+e)}}}}
  const keys=new Set(r.files.map(f=>f.path));let stale=0;S.items.forEach(i=>{if(i.local&&i.url&&!keys.has(i.local)){i.url='';stale++}});
- const fs=r.files.map(f=>f.path).filter(x=>VID.test(x)||/\.(txt|m3u)$/i.test(x)||(IMG.test(x)&&COV.test(x.split('/').pop()))).map(x=>({name:x.split('/').pop(),webkitRelativePath:x,_url:'/f/'+x.split('/').map(encodeURIComponent).join('/')}));
+ const fs=r.files.map(f=>f.path).filter(x=>VID.test(x)||/\.(txt|m3u)$/i.test(x)||SUBRE.test(x)||(IMG.test(x)&&COV.test(x.split('/').pop()))).map(x=>({name:x.split('/').pop(),webkitRelativePath:x,_url:'/f/'+x.split('/').map(encodeURIComponent).join('/')}));
  if(!fs.length){S.items.forEach(i=>{if(i.local)i.url=''});lib();if(loud)say('Δεν βρέθηκαν βίντεο. Πάτα «Σύνδεση δίσκου» και διάλεξε τον κεντρικό φάκελο.');return}
  const KS=new Set(r.files.map(f=>f.path));S.items.forEach(i=>{if(i.local&&i.url&&!KS.has(i.local))i.url=''});
  await importFiles(fs,loud);durQueue();cfList();warmAll()}catch(e){if(loud)say('Δεν μπόρεσα να διαβάσω τον δίσκο.')}}
